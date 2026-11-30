@@ -65,7 +65,7 @@ public class TableService {
             tables.setOrder(order);
             tables.setState(State.OCUPADO);
             order.setIdOrder(tables.getIdTable());
-            tableRepository.update(tables);
+            tableRepository.save(tables);
         }
         return tables;
     }
@@ -74,6 +74,7 @@ public class TableService {
         Product productExists = productRepository.findByIdProduct(idProduct).orElseThrow(() -> new ProductResourceNotFoundException("Product resource not found!"));
 
         boolean orderNotExists = false;
+        addOrder(idTable);
         List<Product> products = tables.getOrder().getProducts();
         if(products == null){
             products = new ArrayList<>();

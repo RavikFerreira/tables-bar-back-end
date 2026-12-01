@@ -58,26 +58,34 @@ public class TableService {
         tableRepository.save(tables);
         return tables;
     }
-    public TableBar addOrder(String idTable){
-        TableBar tables = tableRepository.findByIdTable(idTable).orElseThrow(() -> new CannotCreateATableWithTheSameId("Cannot create a table with the same id: " + idTable));
-        if(tables.getOrder() == null){
-            Order order = new Order();
-            tables.setOrder(order);
-            tables.setState(State.OCUPADO);
-            order.setIdOrder(tables.getIdTable());
-            tableRepository.save(tables);
-        }
-        return tables;
-    }
+//    public TableBar addOrder(String idTable){
+//       if(tables.getOrder() == null){
+//            Order order = new Order();
+//            tables.setOrder(order);
+//            tables.setState(State.OCUPADO);
+//            order.setIdOrder(tables.getIdTable());
+//            tableRepository.save(tables);
+//        }
+//        return tables;
+//    }
     public TableBar addProductInOrder(String idTable, String idProduct) {
         TableBar tables = tableRepository.findByIdTable(idTable).orElseThrow(() -> new TablesResourceNotFoundException("Tables resource not found!"));
         Product productExists = productRepository.findByIdProduct(idProduct).orElseThrow(() -> new ProductResourceNotFoundException("Product resource not found!"));
 
         boolean orderNotExists = false;
-        addOrder(idTable);
+        if(tables.getOrder() == null){
+            Order order = new Order();
+            tables.setOrder(order);
+            tables.setState(State.OCUPADO);
+            order.setIdOrder(tables.getIdTable());
+            tables.setAccount(BigDecimal.valueOf(0.0));
+            tableRepository.update(tables);
+        }
         List<Product> products = tables.getOrder().getProducts();
+
         if(products == null){
             products = new ArrayList<>();
+//            addOrder(idTable);
             tables.getOrder().setProducts(products);
             }
         for(Product product : products){

@@ -53,8 +53,11 @@ endpoints:
     sensitive: false
 
 
+#mongodb:
+#  uri: ${MONGODB_URI}
+
 mongodb:
-  uri: ${MONGODB_URI}
+  uri: mongodb://localhost:27017/table-db
 
 redis:
   uri: redis://localhost:6379

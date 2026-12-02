@@ -1,6 +1,21 @@
 micronaut:
   server:
     port: 8087
+    cors:
+      enabled: true
+      configurations:
+        web:
+          allowed-origins-regex: '^(https://tables-bar-front[a-z0-9-]*-ravik-ferreira\.vercel\.app|https://tables-bar-front-end\.vercel\.app|http://localhost:3000)$'
+          allowedMethods:
+            - GET
+            - POST
+            - PUT
+            - PATCH
+            - DELETE
+            - OPTIONS
+          allowedHeaders:
+            - Content-Type
+            - Authorization
 
   security:
     enabled: true

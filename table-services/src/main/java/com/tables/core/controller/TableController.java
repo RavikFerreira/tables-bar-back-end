@@ -35,11 +35,11 @@ public class TableController {
         return HttpResponse.created(addTables);
     }
 
-    @Patch("orders/{idTable}")
-    public HttpResponse<TableBar> addOrder(@PathVariable String idTable){
-        TableBar addOrder = tableService.addOrder(idTable);
-        return HttpResponse.ok(addOrder);
-    }
+//    @Patch("orders/{idTable}")
+//    public HttpResponse<TableBar> addOrder(@PathVariable String idTable){
+//        TableBar addOrder = tableService.addOrder(idTable);
+//        return HttpResponse.ok(addOrder);
+//    }
     @Patch("addProductInOrder/{idTable}/{idProduct}")
     public HttpResponse<TableBar> addProductInOrder(@PathVariable String idTable, @PathVariable String idProduct) throws ProductResourceNotFoundException {
         TableBar product = tableService.addProductInOrder(idTable, idProduct);

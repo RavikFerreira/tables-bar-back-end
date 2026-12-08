@@ -179,9 +179,11 @@ public class TableService {
             throw new PaymentNotRealizedException("Payment not realized!");
         }
         else {
+            event.setEventHistory(new ArrayList<>());
             tables.setState(State.LIVRE);
             tables.setOrder(null);
             tables.setAccount(BigDecimal.ZERO);
+            eventRepository.update(event);
             tableRepository.update(tables);
         }
         return tables;

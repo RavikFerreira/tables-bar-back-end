@@ -59,11 +59,14 @@ public class TableService {
         return tables;
     }
 //    public TableBar addOrder(String idTable){
+//        TableBar tables = tableRepository.findByIdTable(idTable).orElseThrow(() -> new CannotCreateATableWithTheSameId("Cannot create a table with the same id: " + idTable));
+//        if(tables.getOrder() == null){
 //       if(tables.getOrder() == null){
 //            Order order = new Order();
 //            tables.setOrder(order);
 //            tables.setState(State.OCUPADO);
 //            order.setIdOrder(tables.getIdTable());
+//            tableRepository.update(tables);
 //            tableRepository.save(tables);
 //        }
 //        return tables;
@@ -181,9 +184,11 @@ public class TableService {
             throw new PaymentNotRealizedException("Payment not realized!");
         }
         else {
+            event.setEventHistory(new ArrayList<>());
             tables.setState(State.LIVRE);
             tables.setOrder(null);
             tables.setAccount(BigDecimal.ZERO);
+            eventRepository.update(event);
             tableRepository.update(tables);
         }
         return tables;

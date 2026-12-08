@@ -61,11 +61,13 @@ public class TableService {
 //    public TableBar addOrder(String idTable){
 //        TableBar tables = tableRepository.findByIdTable(idTable).orElseThrow(() -> new CannotCreateATableWithTheSameId("Cannot create a table with the same id: " + idTable));
 //        if(tables.getOrder() == null){
+//       if(tables.getOrder() == null){
 //            Order order = new Order();
 //            tables.setOrder(order);
 //            tables.setState(State.OCUPADO);
 //            order.setIdOrder(tables.getIdTable());
 //            tableRepository.update(tables);
+//            tableRepository.save(tables);
 //        }
 //        return tables;
 //    }
@@ -79,11 +81,14 @@ public class TableService {
             tables.setOrder(order);
             tables.setState(State.OCUPADO);
             order.setIdOrder(tables.getIdTable());
+            tables.setAccount(BigDecimal.valueOf(0.0));
             tableRepository.update(tables);
         }
         List<Product> products = tables.getOrder().getProducts();
+
         if(products == null){
             products = new ArrayList<>();
+//            addOrder(idTable);
             tables.getOrder().setProducts(products);
             }
         for(Product product : products){
